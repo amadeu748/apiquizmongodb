@@ -1,22 +1,37 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import { connectDB } from './config/db.js';
+import 'dotenv/config';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 // Conexão com o MongoDB na Atlas
-mongoose
-  .connect("mongodb+srv://amadeucpg_db_user:96812569@cluster0.z0ly6eg.mongodb.net/quizDB")
-  .then(() => console.log("Conectado ao MongoDB"))
-  .catch((err) => console.error("Erro ao conectar:", err));
+// const mongoURI = process.env.MONGODB_URI;
+
+// mongoose
+//   .connect(mongoURI)
+//   .then(() => console.log("Conectado ao MongoDB"))
+//   .catch((err) => console.error("Erro ao conectar:", err));
 
 // Conexão com o MongoDB local
 // mongoose
 //   .connect("mongodb://localhost:27017/quizDB")
 //   .then(() => console.log("Conectado ao MongoDB"))
 //   .catch((err) => console.error("Erro ao conectar:", err));
+
+// Middleware de conexão antes das rotas
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Erro ao conectar no MongoDB:', error);
+    res.status(500).json({ erro: 'Falha na conexão com o banco de dados' });
+  }
+});
 
 // Schema e Model
 const PerguntaSchema = new mongoose.Schema({

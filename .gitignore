@@ -1,4 +1,6 @@
 # Dependências e builds
 node_modules/
 
+.env
+
 perguntas.json
