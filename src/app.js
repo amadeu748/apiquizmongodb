@@ -8,20 +8,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Conexão com o MongoDB na Atlas
-// const mongoURI = process.env.MONGODB_URI;
-
-// mongoose
-//   .connect(mongoURI)
-//   .then(() => console.log("Conectado ao MongoDB"))
-//   .catch((err) => console.error("Erro ao conectar:", err));
-
-// Conexão com o MongoDB local
-// mongoose
-//   .connect("mongodb://localhost:27017/quizDB")
-//   .then(() => console.log("Conectado ao MongoDB"))
-//   .catch((err) => console.error("Erro ao conectar:", err));
-
 // Middleware de conexão antes das rotas
 app.use(async (req, res, next) => {
   try {
@@ -64,7 +50,7 @@ app.get("/api/perguntas", async (req, res) => {
 
     const itensAleatorios = embaralhar(perguntas);
 
-    res.json(itensAleatorios);
+    res.json(itensAleatorios.slice(0, 10)); // Retorna apenas os 10 primeiros itens
 
   } catch (erro) {
     res.status(500).json({ erro: "Erro ao buscar perguntas" });
